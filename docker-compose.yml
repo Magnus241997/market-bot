@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+  market-bot:
+    build: .
+    depends_on:
+      - ollama
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - OLLAMA_URL=http://ollama:11434/api/generate
+      - OLLAMA_MODEL=${OLLAMA_MODEL}
+    env_file:
+      - .env
+    restart: unless-stopped
